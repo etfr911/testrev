@@ -163,7 +163,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 <div class="header">
   <div class="header-left">
     <h1>Révisions <span>Prépa PT</span> — Concours 2025</h1>
-    <p>CCINP · ENSAM (Arts et Métiers) · INSA &nbsp;·&nbsp; Interface de suivi personnalisée</p>
+    <p>CCINP · ENSAM (Arts et Métiers) · INSA &nbsp;·&nbsp; Interface de suivi personnalisée &nbsp;<button onclick="resetAll()" style="background:none;border:1px solid var(--border);border-radius:4px;color:var(--text3);font-size:11px;padding:2px 8px;cursor:pointer;font-family:var(--sans);margin-left:6px" title="Remettre la progression à zéro">↺ Reset</button></p>
   </div>
   <div class="countdown">
     <div class="cdt-block"><div class="cdt-num" id="cdt-d">30</div><div class="cdt-lbl">Jours</div></div>
@@ -342,8 +342,15 @@ const WK = [
        {s:'Logistique',d:'Relecture fiches + préparation matérielle concours',h:'2h'}]},
 ];
 
-// ─────────────── STATE ───────────────
-const ck = {};
+// ─────────────── STATE (persisté via localStorage) ───────────────
+const LS_KEY = 'pt_concours_progress';
+function loadCk() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch(e) { return {}; }
+}
+function saveCk() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(ck)); } catch(e) {}
+}
+const ck = loadCk();
 let sf = 'all', pf = 'all', at = 'dash';
 let chartBuilt = false;
 
@@ -627,11 +634,18 @@ function buildChart() {
 // ─────────────── INTERACTIONS ───────────────
 function tck(id) {
   ck[id] = !ck[id];
+  saveCk();
   renderDash();
   if (at === 'chap') renderChap();
 }
 function setSF(v) { sf = v; renderChap(); }
 function setPF(v) { pf = v; renderChap(); }
+function resetAll() {
+  if (!confirm('Remettre toute la progression à zéro ?')) return;
+  Object.keys(ck).forEach(k => delete ck[k]);
+  saveCk();
+  renderDash(); renderChap();
+}
 
 // ─────────────── INIT ───────────────
 renderDash();
