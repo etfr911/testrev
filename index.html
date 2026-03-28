@@ -7,57 +7,39 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
-:root {
-  --bg: #0b0d16;
-  --surface: #12151f;
-  --card: #191c2a;
-  --border: #252840;
-  --border2: #2e3248;
-  --gold: #e8a828;
-  --gold-dim: #a07018;
-  --gold-glow: rgba(232,168,40,0.12);
-  --text: #ddd8c8;
-  --text2: #8a879c;
-  --text3: #5a5870;
-  --red: #e05858;
-  --orange: #e89028;
-  --green: #52c884;
-  --blue: #5090e8;
-  --purple: #8878e8;
-  --pink: #e05890;
-  --coral: #e07848;
-  --serif: 'DM Serif Display', Georgia, serif;
-  --sans: 'DM Sans', system-ui, sans-serif;
-  --mono: 'JetBrains Mono', monospace;
-  --r: 10px; --r-sm: 6px;
+:root{
+  --bg:#0b0d16;--surface:#12151f;--card:#191c2a;--border:#252840;--border2:#2e3248;
+  --gold:#e8a828;--gold-dim:#a07018;--gold-glow:rgba(232,168,40,.12);
+  --text:#ddd8c8;--text2:#8a879c;--text3:#5a5870;
+  --red:#e05858;--orange:#e89028;--green:#52c884;--blue:#5090e8;
+  --purple:#a878e8;--pink:#e05890;--coral:#e07848;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --r:10px;--r-sm:6px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;min-height:100vh;overflow-x:hidden}
 
-/* ── HEADER ── */
-.header{padding:2.5rem 2.5rem 0;display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;border-bottom:1px solid var(--border);padding-bottom:1.5rem;animation:fadeUp .6s ease both}
+.header{padding:2.5rem 2.5rem 1.5rem;display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;border-bottom:1px solid var(--border);animation:fadeUp .6s ease both}
 .header-left h1{font-family:var(--serif);font-size:2rem;color:var(--text);font-weight:400;letter-spacing:-.02em}
 .header-left h1 span{color:var(--gold)}
-.header-left p{font-size:13px;color:var(--text2);margin-top:4px}
+.header-left p{font-size:13px;color:var(--text2);margin-top:4px;display:flex;align-items:center;gap:8px}
 .countdown{display:flex;align-items:center;gap:1.5rem}
 .cdt-block{text-align:center}
 .cdt-num{font-family:var(--mono);font-size:2.2rem;font-weight:500;color:var(--gold);line-height:1}
 .cdt-lbl{font-size:11px;color:var(--text3);margin-top:3px;text-transform:uppercase;letter-spacing:.08em}
 .cdt-sep{font-size:1.5rem;color:var(--border2);margin-bottom:12px}
 
-/* ── NAV ── */
-.nav-wrap{padding:0 2.5rem;border-bottom:1px solid var(--border);display:flex;gap:0;overflow-x:auto;animation:fadeUp .6s .1s ease both}
+.nav-wrap{padding:0 2.5rem;border-bottom:1px solid var(--border);display:flex;overflow-x:auto;animation:fadeUp .6s .1s ease both}
 .nav-wrap::-webkit-scrollbar{display:none}
-.nav-btn{padding:1rem 1.25rem;border:none;background:none;cursor:pointer;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--text2);border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s;position:relative}
-.nav-btn:hover{color:var(--text)}
-.nav-btn.on{color:var(--gold);border-bottom-color:var(--gold)}
+.nav-btn{padding:1rem 1.25rem;border:none;background:none;cursor:pointer;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--text2);border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.nav-btn:hover{color:var(--text)}.nav-btn.on{color:var(--gold);border-bottom-color:var(--gold)}
 
-/* ── MAIN CONTENT ── */
 .content{padding:2rem 2.5rem;animation:fadeUp .5s .15s ease both}
 .tab{display:none}.tab.on{display:block}
 
-/* ── CARDS ── */
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:1.25rem;transition:border-color .2s}
 .card:hover{border-color:var(--border2)}
 .card-gold{border-color:var(--gold-dim);background:linear-gradient(135deg,var(--card) 0%,rgba(232,168,40,.05) 100%)}
@@ -66,18 +48,14 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-bottom:1.25rem}
 @media(max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}}
 
-/* ── METRIC CARD ── */
 .mc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;text-align:center}
 .mc-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem}
 .mc-value{font-family:var(--mono);font-size:2rem;font-weight:500;color:var(--text)}
-.mc-value.accent{color:var(--gold)}
-.mc-value.danger{color:var(--red)}
+.mc-value.accent{color:var(--gold)}.mc-value.danger{color:var(--red)}
 
-/* ── SECTION TITLE ── */
 .stitle{font-family:var(--serif);font-size:1.15rem;color:var(--text);font-weight:400;margin-bottom:1rem;letter-spacing:-.01em}
 .stitle span{color:var(--gold)}
 
-/* ── PROGRESS BAR ── */
 .pb-row{margin-bottom:.85rem}
 .pb-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
 .pb-label{font-size:13px;display:flex;align-items:center;gap:6px}
@@ -86,76 +64,84 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 .pb-track{background:var(--surface);border-radius:4px;height:5px;overflow:hidden}
 .pb-fill{height:100%;border-radius:4px;transition:width .5s ease}
 
-/* ── PROGRESS RING ── */
-.ring-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem}
-.ring-label{font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.07em}
+/* ── MASTERY ROW ── */
+.mastery-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.mastery-row:last-child{border-bottom:none}
+.ch-name-wrap{flex:1;min-width:0}
+.ch-name{font-size:13px;color:var(--text);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-meta{display:flex;align-items:center;gap:5px;margin-top:3px;flex-wrap:wrap}
 
-/* ── CHAPTER LIST ── */
-.ch-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);transition:background .15s}
-.ch-item:last-child{border-bottom:none}
-.ch-item:hover{background:rgba(255,255,255,.02);border-radius:6px;padding-left:6px;margin-left:-6px}
-.ch-cb{width:16px;height:16px;cursor:pointer;flex-shrink:0;accent-color:var(--gold)}
-.ch-name{flex:1;font-size:13px;color:var(--text);transition:color .2s}
-.ch-name.done{text-decoration:line-through;color:var(--text3)}
-.ch-week{font-family:var(--mono);font-size:10px;color:var(--text3);background:var(--surface);padding:2px 6px;border-radius:3px;white-space:nowrap}
+/* ── SEGMENTED MASTERY CONTROL ── */
+.ms-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.ms-label{font-family:var(--mono);font-size:10px;text-align:right;min-width:80px;transition:color .2s}
+.ms-seg{display:flex;gap:3px}
+.ms-btn{
+  padding:4px 7px;border-radius:5px;cursor:pointer;
+  font-family:var(--mono);font-size:10px;font-weight:500;
+  border:1px solid var(--border2);background:var(--surface);color:var(--text3);
+  transition:all .15s;white-space:nowrap;
+}
+.ms-btn:hover{border-color:var(--border2);background:var(--border);color:var(--text)}
+.ms-btn.lv-0  {background:rgba(90,93,122,.3); border-color:#5a5d7a;color:#9a9db8}
+.ms-btn.lv-25 {background:rgba(80,144,232,.2);border-color:#5090e8;color:#90c0ff}
+.ms-btn.lv-50 {background:rgba(232,144,40,.2);border-color:#e89028;color:#f0b060}
+.ms-btn.lv-75 {background:rgba(82,200,132,.2);border-color:#52c884;color:#80e8b0}
+.ms-btn.lv-100{background:rgba(232,168,40,.25);border-color:var(--gold);color:var(--gold)}
 
-/* ── BADGES ── */
+/* ── MINI PROGRESS BAR ── */
+.m-bar-wrap{width:70px;height:4px;background:var(--border);border-radius:3px;overflow:hidden;flex-shrink:0}
+.m-bar-fill{height:100%;border-radius:3px;transition:width .4s,background .4s}
+
+/* ── DASHBOARD TOP PRIORITY ── */
+.tp-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border)}
+.tp-row:last-child{border-bottom:none}
+.tp-name{flex:1;font-size:13px;color:var(--text);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── BADGE ── */
 .badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:500;letter-spacing:.04em;white-space:nowrap}
 .b-red{background:rgba(224,88,88,.15);color:var(--red);border:1px solid rgba(224,88,88,.3)}
 .b-orange{background:rgba(232,144,40,.12);color:var(--orange);border:1px solid rgba(232,144,40,.3)}
 .b-green{background:rgba(82,200,132,.12);color:var(--green);border:1px solid rgba(82,200,132,.3)}
-.b-blue{background:rgba(80,144,232,.12);color:var(--blue);border:1px solid rgba(80,144,232,.3)}
 .b-ghost{background:var(--surface);color:var(--text2);border:1px solid var(--border)}
 
-/* ── FILTER BUTTONS ── */
 .fb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.875rem}
 .f-btn{padding:5px 12px;border:1px solid var(--border);border-radius:20px;background:none;cursor:pointer;font-size:12px;color:var(--text2);font-family:var(--sans);transition:all .2s}
 .f-btn:hover{border-color:var(--border2);color:var(--text)}
 .f-btn.on{background:var(--gold-glow);color:var(--gold);border-color:var(--gold-dim)}
 
-/* ── TABLE ── */
 .ft{width:100%;border-collapse:collapse;font-size:13px}
-.ft th{padding:8px 12px;text-align:left;font-family:var(--sans);font-weight:500;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border)}
+.ft th{padding:8px 12px;text-align:left;font-weight:500;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border)}
 .ft td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
-.ft tr:last-child td{border-bottom:none}
-.ft tr:hover td{background:rgba(255,255,255,.02)}
+.ft tr:last-child td{border-bottom:none}.ft tr:hover td{background:rgba(255,255,255,.02)}
 
-/* ── WEEK CARDS ── */
 .wk-card{border:1px solid var(--border);border-radius:var(--r);padding:1.25rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
 .wk-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px}
-.wk-accent-1::before{background:var(--red)}
-.wk-accent-2::before{background:var(--orange)}
-.wk-accent-3::before{background:var(--green)}
-.wk-accent-4::before{background:var(--blue)}
+.wk-accent-1::before{background:var(--red)}.wk-accent-2::before{background:var(--orange)}
+.wk-accent-3::before{background:var(--green)}.wk-accent-4::before{background:var(--blue)}
 .wk-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;gap:1rem}
 .wk-title{font-family:var(--serif);font-size:1.05rem;color:var(--text);font-weight:400}
 .wk-sub{font-size:12px;color:var(--text2);margin-top:3px}
-.wk-total{font-family:var(--mono);font-size:12px;color:var(--text2);white-space:nowrap}
 .t-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
 .t-row:last-child{border-bottom:none}
 .t-subj{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--text3);width:58px;flex-shrink:0;padding-top:2px;text-transform:uppercase}
 .t-name{flex:1;color:var(--text)}.t-h{color:var(--gold);font-family:var(--mono);font-size:11px;white-space:nowrap}
 
-/* ── ALERT CARD ── */
 .alert{border-radius:var(--r-sm);padding:1rem 1.25rem;margin-bottom:1rem;font-size:13px}
 .alert-gold{background:rgba(232,168,40,.08);border:1px solid rgba(232,168,40,.25);color:var(--gold)}
 .alert-blue{background:rgba(80,144,232,.08);border:1px solid rgba(80,144,232,.25);color:#8ab8f8}
 
-/* ── ANIMATIONS ── */
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@keyframes spin{to{stroke-dashoffset:var(--target)}}
-.fade-in{animation:fadeUp .4s ease both}
-
-/* ── DECORATIVE ── */
 .gold-line{width:40px;height:2px;background:var(--gold);margin-bottom:1.25rem;border-radius:2px}
-.section-gap{margin-bottom:2rem}
-.subj-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;display:inline-block}
 
-/* ── SCROLLBAR ── */
+.reset-btn{background:none;border:1px solid var(--border);border-radius:4px;color:var(--text3);font-size:11px;padding:2px 8px;cursor:pointer;font-family:var(--sans);transition:all .2s}
+.reset-btn:hover{border-color:var(--red);color:var(--red)}
+
+/* Legend */
+.ms-legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:1.25rem;padding:1rem 1.25rem;background:var(--surface);border-radius:var(--r-sm);border:1px solid var(--border)}
+.ms-litem{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.ms-swatch{width:28px;height:18px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;font-weight:500}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--surface)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
-
-/* ── PRINT ── */
-@media print{.nav-wrap,.fb,.f-btn{display:none!important}.tab{display:block!important}.content{padding:1rem}}
 </style>
 </head>
 <body>
@@ -163,7 +149,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 <div class="header">
   <div class="header-left">
     <h1>Révisions <span>Prépa PT</span> — Concours 2025</h1>
-    <p>CCINP · ENSAM (Arts et Métiers) · INSA &nbsp;·&nbsp; Interface de suivi personnalisée &nbsp;<button onclick="resetAll()" style="background:none;border:1px solid var(--border);border-radius:4px;color:var(--text3);font-size:11px;padding:2px 8px;cursor:pointer;font-family:var(--sans);margin-left:6px" title="Remettre la progression à zéro">↺ Reset</button></p>
+    <p>CCINP · ENSAM · INSA &nbsp;·&nbsp; Interface de suivi personnalisée
+      <button class="reset-btn" onclick="resetAll()">↺ Reset</button>
+    </p>
   </div>
   <div class="countdown">
     <div class="cdt-block"><div class="cdt-num" id="cdt-d">30</div><div class="cdt-lbl">Jours</div></div>
@@ -184,45 +172,47 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 
 <div class="content">
 
-<!-- ── DASHBOARD ── -->
 <div id="tab-dash" class="tab on">
   <div class="grid-4" id="metrics"></div>
   <div class="grid-2">
-    <div class="card" id="subj-progress"><div class="stitle">Progression <span>par matière</span></div></div>
+    <div class="card" id="subj-progress"></div>
     <div id="top-priorities"></div>
   </div>
   <div class="alert alert-gold">
-    <strong>Stratégie 30 jours :</strong> S1 chapitres très fréquents → S2 consolidation + premières annales → S3 spécialisation concours + transversal → S4 deux concours blancs complets + corrections. Les Sciences Industrielles, les Maths et la Physique représentent <strong>72% du total CCINP</strong> — priorité absolue.
+    <strong>Stratégie 30 jours :</strong> S1 chapitres très fréquents → S2 consolidation + premières annales → S3 spécialisation concours → S4 deux concours blancs complets. Maths + Physique + SI représentent <strong>72% du total CCINP</strong> — priorité absolue.
   </div>
 </div>
 
-<!-- ── CHAPITRES ── -->
 <div id="tab-chap" class="tab">
+  <div class="ms-legend">
+    <span style="font-size:11px;color:var(--text3);margin-right:4px;text-transform:uppercase;letter-spacing:.06em;align-self:center">Niveaux :</span>
+    <span class="ms-litem"><span class="ms-swatch" style="background:rgba(90,93,122,.3);border:1px solid #5a5d7a;color:#9a9db8">0%</span>Non vu</span>
+    <span class="ms-litem"><span class="ms-swatch" style="background:rgba(80,144,232,.2);border:1px solid #5090e8;color:#90c0ff">25%</span>Vu</span>
+    <span class="ms-litem"><span class="ms-swatch" style="background:rgba(232,144,40,.2);border:1px solid #e89028;color:#f0b060">50%</span>Compris</span>
+    <span class="ms-litem"><span class="ms-swatch" style="background:rgba(82,200,132,.2);border:1px solid #52c884;color:#80e8b0">75%</span>Maîtrisé</span>
+    <span class="ms-litem"><span class="ms-swatch" style="background:rgba(232,168,40,.25);border:1px solid var(--gold);color:var(--gold)">100%</span>Expert</span>
+  </div>
   <div class="fb" id="subj-filters"></div>
   <div class="fb" id="prio-filters"></div>
   <div style="font-size:12px;color:var(--text3);margin-bottom:1rem" id="chap-count"></div>
   <div id="chap-list"></div>
 </div>
 
-<!-- ── PLANNING ── -->
 <div id="tab-plan" class="tab">
-  <div class="alert alert-blue">
-    <strong>Objectif :</strong> ~5h de travail par jour sur 30 jours = 150h totales. Commencez les annales dès la semaine 2. Prévoyez au minimum 2 concours blancs complets en semaine 4. Les pourcentages ci-dessous indiquent la répartition horaire recommandée par matière.
-  </div>
+  <div class="alert alert-blue"><strong>Objectif :</strong> ~5h/jour sur 30 jours = 150h totales. Commencez les annales dès la semaine 2. Prévoyez au minimum 2 concours blancs complets en semaine 4.</div>
   <div id="plan-content"></div>
 </div>
 
-<!-- ── ANALYSE ── -->
 <div id="tab-ana" class="tab">
-  <div class="card section-gap">
+  <div class="card">
     <div class="gold-line"></div>
     <div class="stitle">Priorités par <span>matière et concours</span></div>
-    <p style="font-size:12px;color:var(--text2);margin-bottom:1.25rem">Nombre de chapitres très fréquents (★★★) sur le total par matière</p>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:1.25rem">Chapitres très fréquents (★★★) sur le total par matière</p>
     <div style="overflow-x:auto"><table class="ft" id="ana-table1"></table></div>
   </div>
   <div class="card">
     <div class="gold-line"></div>
-    <div class="stitle">Fréquence <span>détaillée par chapitre</span></div>
+    <div class="stitle">Fréquence <span>détaillée</span></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem">
       <span class="badge b-red">★★★ Très fréquent</span>
       <span class="badge b-orange">★★ Fréquent</span>
@@ -232,195 +222,226 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
   </div>
 </div>
 
-<!-- ── COEFFICIENTS ── -->
 <div id="tab-coeff" class="tab">
-  <div class="card card-gold section-gap">
+  <div class="card card-gold">
     <div class="gold-line"></div>
     <div class="stitle">Coefficients <span>par concours</span></div>
-    <p style="font-size:12px;color:var(--text2);margin-bottom:1.25rem">Source : tableau officiel importé · CCINP total 60 · ENSAM total 40 · INSA estimé 39</p>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:1.25rem">CCINP total 60 · ENSAM total 40 · INSA estimé 39</p>
     <div style="display:flex;gap:1.25rem;flex-wrap:wrap;margin-bottom:1.25rem;font-size:12px">
-      <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#5090e8;border-radius:2px"></span>CCINP (total 60)</span>
-      <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#52c884;border-radius:2px"></span>ENSAM (total 40)</span>
-      <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#e07848;border-radius:2px"></span>INSA (total 39)</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#5090e8;border-radius:2px"></span>CCINP</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#52c884;border-radius:2px"></span>ENSAM</span>
+      <span style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:12px;height:12px;background:#e07848;border-radius:2px"></span>INSA</span>
     </div>
     <div style="position:relative;width:100%;height:300px"><canvas id="coeff-chart"></canvas></div>
   </div>
   <div class="card">
-    <div class="stitle">Tableau <span>des coefficients détaillés</span></div>
+    <div class="stitle">Détail <span>des coefficients</span></div>
     <div style="overflow-x:auto"><table class="ft" id="coeff-table"></table></div>
   </div>
 </div>
 
-</div><!-- /content -->
+</div>
 
 <script>
-// ─────────────── DATA ───────────────
-const SB = [
-  {id:'math',n:'Mathématiques',       c:'#5090e8',coef:{CCINP:15,ENSAM:8,INSA:10}},
-  {id:'phy', n:'Physique',            c:'#e8a828',coef:{CCINP:14,ENSAM:8,INSA:10}},
+// ═══════════════════ DATA ═══════════════════
+const SB=[
+  {id:'math',n:'Mathématiques',        c:'#5090e8',coef:{CCINP:15,ENSAM:8, INSA:10}},
+  {id:'phy', n:'Physique',             c:'#e8a828',coef:{CCINP:14,ENSAM:8, INSA:10}},
   {id:'si',  n:'Sciences Industrielles',c:'#52c884',coef:{CCINP:14,ENSAM:11,INSA:10}},
-  {id:'info',n:'Informatique',        c:'#a878e8',coef:{CCINP:4, ENSAM:4,INSA:3}},
-  {id:'fr',  n:'Français / Philo',    c:'#e05890',coef:{CCINP:9, ENSAM:10,INSA:6}},
-  {id:'lv',  n:'Langues Vivantes',    c:'#e07848',coef:{CCINP:4, ENSAM:4,INSA:3}},
+  {id:'info',n:'Informatique',         c:'#a878e8',coef:{CCINP:4, ENSAM:4, INSA:3}},
+  {id:'fr',  n:'Français / Philo',     c:'#e05890',coef:{CCINP:9, ENSAM:10,INSA:6}},
+  {id:'lv',  n:'Langues Vivantes',     c:'#e07848',coef:{CCINP:4, ENSAM:4, INSA:3}},
 ];
-
-const CH = [
-  {id:'m1', s:'math',n:'Algèbre linéaire (EV, matrices, rang, déterminants)',    p:3,cc:3,en:3,in:3,w:1},
-  {id:'m2', s:'math',n:'Réduction des endomorphismes (valeurs propres, diag.)', p:3,cc:3,en:3,in:3,w:1},
-  {id:'m3', s:'math',n:'Équations différentielles (EDO linéaires, systèmes)',    p:3,cc:3,en:3,in:3,w:1},
-  {id:'m4', s:'math',n:'Intégration (Riemann, intégrales paramétriques)',       p:3,cc:3,en:3,in:3,w:1},
-  {id:'m5', s:'math',n:'Transformée de Laplace et Fourier',                     p:2,cc:3,en:2,in:2,w:2},
-  {id:'m6', s:'math',n:'Suites et séries numériques (convergence, critères)',   p:2,cc:3,en:2,in:2,w:2},
-  {id:'m7', s:'math',n:'Suites et séries de fonctions (CVU, entière)',          p:2,cc:2,en:2,in:2,w:2},
-  {id:'m8', s:'math',n:'Espaces euclidiens et hermitiens',                      p:2,cc:2,en:2,in:2,w:2},
-  {id:'m9', s:'math',n:'Calcul différentiel (gradient, Hessien, optimisation)', p:2,cc:2,en:2,in:2,w:2},
-  {id:'m10',s:'math',n:'Probabilités et statistiques',                           p:2,cc:2,en:2,in:2,w:3},
-  {id:'m11',s:'math',n:'Géométrie (courbes paramétrées, surfaces)',             p:1,cc:1,en:2,in:1,w:4},
-  {id:'p1', s:'phy', n:'Électrocinétique et régimes transitoires (RLC)',        p:3,cc:3,en:3,in:3,w:1},
-  {id:'p2', s:'phy', n:'Électromagnétisme (Maxwell, ARQS, induction)',          p:3,cc:3,en:3,in:3,w:1},
-  {id:'p3', s:'phy', n:'Thermodynamique (1er et 2e principes, cycles)',         p:3,cc:3,en:3,in:3,w:1},
-  {id:'p4', s:'phy', n:'Mécanique des solides (PFD, PFS, moment cinétique)',    p:3,cc:3,en:3,in:3,w:2},
-  {id:'p5', s:'phy', n:'Ondes mécaniques et électromagnétiques',                p:2,cc:2,en:2,in:2,w:2},
-  {id:'p6', s:'phy', n:'Mécanique des fluides (Bernoulli, Navier-Stokes)',      p:2,cc:3,en:2,in:2,w:3},
-  {id:'p7', s:'phy', n:'Optique géométrique et physique (diffraction)',         p:2,cc:2,en:2,in:2,w:3},
-  {id:'p8', s:'phy', n:'Mécanique du point (oscillateurs, référentiels)',       p:2,cc:2,en:2,in:2,w:2},
-  {id:'p9', s:'phy', n:'Physique quantique (introduction)',                      p:1,cc:1,en:1,in:1,w:4},
-  {id:'s1', s:'si',  n:'Automatique (FTBO/FTBF, correcteurs PID, Bode)',        p:3,cc:3,en:3,in:3,w:1},
-  {id:'s2', s:'si',  n:'Modélisation et cinématique des mécanismes',            p:3,cc:3,en:3,in:3,w:1},
-  {id:'s3', s:'si',  n:'Dynamique des mécanismes (PFD / PFS solides)',          p:3,cc:3,en:3,in:3,w:2},
-  {id:'s4', s:'si',  n:'Résistance des matériaux (flexion, torsion, RDM)',      p:2,cc:2,en:3,in:2,w:2},
-  {id:'s5', s:'si',  n:'Hydraulique et pneumatique',                            p:2,cc:3,en:2,in:2,w:3},
-  {id:'s6', s:'si',  n:'Dimensionnement et résistance à la fatigue',            p:2,cc:2,en:3,in:2,w:3},
-  {id:'s7', s:'si',  n:'Actionneurs et électronique de puissance',              p:2,cc:2,en:2,in:2,w:3},
-  {id:'s8', s:'si',  n:'Matériaux (choix, propriétés, traitements)',            p:1,cc:1,en:2,in:1,w:4},
-  {id:'i1', s:'info',n:'Algorithmique et complexité (O-notation, preuves)',     p:3,cc:3,en:3,in:3,w:1},
-  {id:'i2', s:'info',n:'Structures de données (listes, arbres, graphes)',       p:3,cc:3,en:3,in:3,w:1},
-  {id:'i3', s:'info',n:'Programmation Python (numpy, scipy, matplotlib)',       p:3,cc:3,en:3,in:3,w:1},
-  {id:'i4', s:'info',n:'Récursivité et diviser pour régner',                   p:2,cc:2,en:2,in:2,w:2},
-  {id:'i5', s:'info',n:'Bases de données SQL',                                  p:1,cc:1,en:1,in:1,w:4},
-  {id:'f1', s:'fr',  n:'Dissertation (plan dialectique, argumentation, intro)', p:3,cc:3,en:3,in:3,w:2},
-  {id:'f2', s:'fr',  n:'Résumé de texte (reformulation précise)',               p:2,cc:2,en:2,in:2,w:3},
-  {id:'f3', s:'fr',  n:'Culture générale et thème imposé du concours',         p:2,cc:2,en:2,in:2,w:3},
-  {id:'l1', s:'lv',  n:'Compréhension écrite (articles scientifiques)',         p:2,cc:2,en:2,in:2,w:3},
-  {id:'l2', s:'lv',  n:'Expression écrite (essai, résumé en anglais)',         p:2,cc:2,en:2,in:2,w:3},
-  {id:'l3', s:'lv',  n:'Vocabulaire technique et scientifique',                 p:2,cc:2,en:2,in:2,w:3},
+const CH=[
+  {id:'m1', s:'math',n:'Algèbre linéaire (EV, matrices, rang, déterminants)',   p:3,cc:3,en:3,in:3,w:1},
+  {id:'m2', s:'math',n:'Réduction des endomorphismes (valeurs propres, diag.)',p:3,cc:3,en:3,in:3,w:1},
+  {id:'m3', s:'math',n:'Équations différentielles (EDO linéaires, systèmes)',  p:3,cc:3,en:3,in:3,w:1},
+  {id:'m4', s:'math',n:'Intégration (Riemann, intégrales paramétriques)',      p:3,cc:3,en:3,in:3,w:1},
+  {id:'m5', s:'math',n:'Transformée de Laplace et Fourier',                    p:2,cc:3,en:2,in:2,w:2},
+  {id:'m6', s:'math',n:'Suites et séries numériques (convergence)',            p:2,cc:3,en:2,in:2,w:2},
+  {id:'m7', s:'math',n:'Suites et séries de fonctions (CVU, entière)',         p:2,cc:2,en:2,in:2,w:2},
+  {id:'m8', s:'math',n:'Espaces euclidiens et hermitiens',                     p:2,cc:2,en:2,in:2,w:2},
+  {id:'m9', s:'math',n:'Calcul différentiel (gradient, Hessien, optimisation)',p:2,cc:2,en:2,in:2,w:2},
+  {id:'m10',s:'math',n:'Probabilités et statistiques',                          p:2,cc:2,en:2,in:2,w:3},
+  {id:'m11',s:'math',n:'Géométrie (courbes paramétrées, surfaces)',            p:1,cc:1,en:2,in:1,w:4},
+  {id:'p1', s:'phy', n:'Électrocinétique et régimes transitoires (RLC)',       p:3,cc:3,en:3,in:3,w:1},
+  {id:'p2', s:'phy', n:'Électromagnétisme (Maxwell, ARQS, induction)',         p:3,cc:3,en:3,in:3,w:1},
+  {id:'p3', s:'phy', n:'Thermodynamique (1er et 2e principes, cycles)',        p:3,cc:3,en:3,in:3,w:1},
+  {id:'p4', s:'phy', n:'Mécanique des solides (PFD, PFS, moment cinétique)',   p:3,cc:3,en:3,in:3,w:2},
+  {id:'p5', s:'phy', n:'Ondes mécaniques et électromagnétiques',               p:2,cc:2,en:2,in:2,w:2},
+  {id:'p6', s:'phy', n:'Mécanique des fluides (Bernoulli, Navier-Stokes)',     p:2,cc:3,en:2,in:2,w:3},
+  {id:'p7', s:'phy', n:'Optique géométrique et physique (diffraction)',        p:2,cc:2,en:2,in:2,w:3},
+  {id:'p8', s:'phy', n:'Mécanique du point (oscillateurs, référentiels)',      p:2,cc:2,en:2,in:2,w:2},
+  {id:'p9', s:'phy', n:'Physique quantique (introduction)',                     p:1,cc:1,en:1,in:1,w:4},
+  {id:'s1', s:'si',  n:'Automatique (FTBO/FTBF, correcteurs PID, Bode)',       p:3,cc:3,en:3,in:3,w:1},
+  {id:'s2', s:'si',  n:'Modélisation et cinématique des mécanismes',           p:3,cc:3,en:3,in:3,w:1},
+  {id:'s3', s:'si',  n:'Dynamique des mécanismes (PFD / PFS solides)',         p:3,cc:3,en:3,in:3,w:2},
+  {id:'s4', s:'si',  n:'Résistance des matériaux (flexion, torsion, RDM)',     p:2,cc:2,en:3,in:2,w:2},
+  {id:'s5', s:'si',  n:'Hydraulique et pneumatique',                           p:2,cc:3,en:2,in:2,w:3},
+  {id:'s6', s:'si',  n:'Dimensionnement et résistance à la fatigue',           p:2,cc:2,en:3,in:2,w:3},
+  {id:'s7', s:'si',  n:'Actionneurs et électronique de puissance',             p:2,cc:2,en:2,in:2,w:3},
+  {id:'s8', s:'si',  n:'Matériaux (choix, propriétés, traitements)',           p:1,cc:1,en:2,in:1,w:4},
+  {id:'i1', s:'info',n:'Algorithmique et complexité (O-notation, preuves)',    p:3,cc:3,en:3,in:3,w:1},
+  {id:'i2', s:'info',n:'Structures de données (listes, arbres, graphes)',      p:3,cc:3,en:3,in:3,w:1},
+  {id:'i3', s:'info',n:'Programmation Python (numpy, scipy, matplotlib)',      p:3,cc:3,en:3,in:3,w:1},
+  {id:'i4', s:'info',n:'Récursivité et diviser pour régner',                  p:2,cc:2,en:2,in:2,w:2},
+  {id:'i5', s:'info',n:'Bases de données SQL',                                 p:1,cc:1,en:1,in:1,w:4},
+  {id:'f1', s:'fr',  n:'Dissertation (plan dialectique, argumentation)',       p:3,cc:3,en:3,in:3,w:2},
+  {id:'f2', s:'fr',  n:'Résumé de texte (reformulation précise)',              p:2,cc:2,en:2,in:2,w:3},
+  {id:'f3', s:'fr',  n:'Culture générale et thème imposé du concours',        p:2,cc:2,en:2,in:2,w:3},
+  {id:'l1', s:'lv',  n:'Compréhension écrite (articles scientifiques)',        p:2,cc:2,en:2,in:2,w:3},
+  {id:'l2', s:'lv',  n:'Expression écrite (essai, résumé en anglais)',        p:2,cc:2,en:2,in:2,w:3},
+  {id:'l3', s:'lv',  n:'Vocabulaire technique et scientifique',                p:2,cc:2,en:2,in:2,w:3},
 ];
-
-const WK = [
+const WK=[
   {n:1,t:'Semaine 1 — Fondamentaux haute priorité',f:'Chapitres très fréquents : Math, Physique, SI, Info',acc:'wk-accent-1',
-   it:[{s:'Math',  d:'Algèbre linéaire + Réduction des endomorphismes (exercices chronométrés)',h:'8h'},
-       {s:'Math',  d:'EDO + Intégration (annales ciblées)',h:'6h'},
-       {s:'Physique',d:'Électrocinétique + Électromagnétisme (Maxwell, induction)',h:'8h'},
-       {s:'Physique',d:'Thermodynamique (cycles, entropie — 2 sujets annales)',h:'5h'},
-       {s:'SI',    d:'Automatique : FTBF, correcteurs PID, diagrammes de Bode',h:'7h'},
-       {s:'SI',    d:'Cinématique des mécanismes (graphes de liaisons, torseurs)',h:'5h'},
-       {s:'Info',  d:'Algorithmique + Structures de données + Python numpy',h:'6h'}]},
-  {n:2,t:'Semaine 2 — Consolidation et approfondissement',f:'Chapitres fréquents + premières annales ciblées',acc:'wk-accent-2',
-   it:[{s:'Math',  d:'Séries numériques + Suites de fonctions (CVU, entière)',h:'6h'},
-       {s:'Math',  d:'Espaces euclidiens + Transformée de Laplace / Fourier',h:'6h'},
-       {s:'Math',  d:'Calcul différentiel (gradient, optimisation)',h:'4h'},
-       {s:'Physique',d:'Mécanique du solide + Mécanique du point (oscillateurs)',h:'8h'},
+   it:[{s:'Math',d:'Algèbre linéaire + Réduction endomorphismes',h:'8h'},
+       {s:'Math',d:'EDO + Intégration (annales ciblées)',h:'6h'},
+       {s:'Physique',d:'Électrocinétique + Électromagnétisme',h:'8h'},
+       {s:'Physique',d:'Thermodynamique (cycles, entropie)',h:'5h'},
+       {s:'SI',d:'Automatique : FTBF, correcteurs PID, Bode',h:'7h'},
+       {s:'SI',d:'Cinématique des mécanismes (torseurs)',h:'5h'},
+       {s:'Info',d:'Algorithmique + Structures de données + Python',h:'6h'}]},
+  {n:2,t:'Semaine 2 — Consolidation et approfondissement',f:'Chapitres fréquents + premières annales',acc:'wk-accent-2',
+   it:[{s:'Math',d:'Séries numériques + Suites de fonctions',h:'6h'},
+       {s:'Math',d:'Espaces euclidiens + Laplace / Fourier',h:'6h'},
+       {s:'Math',d:'Calcul différentiel (gradient, optimisation)',h:'4h'},
+       {s:'Physique',d:'Mécanique du solide + Mécanique du point',h:'8h'},
        {s:'Physique',d:'Ondes mécaniques et EM',h:'4h'},
-       {s:'SI',    d:'Dynamique des mécanismes (PFD / PFS) + RDM flexion/torsion',h:'8h'},
-       {s:'Info',  d:'Récursivité + algorithmes de tri et graphes',h:'4h'},
-       {s:'Annales',d:'CCINP Maths 2023 + CCINP SI 2022 (correction détaillée)',h:'6h'}]},
-  {n:3,t:'Semaine 3 — Spécialisation concours',f:'Chapitres ciblés CCINP/ENSAM/INSA + matières transversales',acc:'wk-accent-3',
-   it:[{s:'Math',  d:'Probabilités et statistiques',h:'4h'},
-       {s:'Physique',d:'Mécanique des fluides (Bernoulli, équation de Navier-Stokes)',h:'6h'},
+       {s:'SI',d:'Dynamique des mécanismes + RDM flexion/torsion',h:'8h'},
+       {s:'Info',d:'Récursivité + algorithmes de tri et graphes',h:'4h'},
+       {s:'Annales',d:'CCINP Maths 2023 + CCINP SI 2022',h:'6h'}]},
+  {n:3,t:'Semaine 3 — Spécialisation concours',f:'Chapitres ciblés CCINP/ENSAM/INSA + transversal',acc:'wk-accent-3',
+   it:[{s:'Math',d:'Probabilités et statistiques',h:'4h'},
+       {s:'Physique',d:'Mécanique des fluides (Bernoulli, Navier-Stokes)',h:'6h'},
        {s:'Physique',d:'Optique géométrique et physique',h:'4h'},
-       {s:'SI',    d:'Hydraulique + Dimensionnement + Actionneurs (ENSAM focus)',h:'8h'},
-       {s:'Français',d:'3 entraînements dissertation complets + relecture plan',h:'5h'},
-       {s:'Français',d:'Résumé de texte + veille sur le thème du concours',h:'3h'},
-       {s:'LV',    d:'Compréhension + expression écrite (2 sujets annales)',h:'4h'},
-       {s:'Annales',d:'ENSAM 2023 + CCINP Physique 2022 (correction détaillée)',h:'8h'}]},
-  {n:4,t:'Semaine 4 — Révision finale et concours blancs',f:'Simulation complète, consolidation lacunes, préparation logistique',acc:'wk-accent-4',
-   it:[{s:'Concours',d:'Blanc CCINP complet toutes matières (conditions réelles)',h:'12h'},
+       {s:'SI',d:'Hydraulique + Dimensionnement + Actionneurs',h:'8h'},
+       {s:'Français',d:'3 entraînements dissertation complets',h:'5h'},
+       {s:'Français',d:'Résumé de texte + thème concours',h:'3h'},
+       {s:'LV',d:'Compréhension + expression écrite (annales)',h:'4h'},
+       {s:'Annales',d:'ENSAM 2023 + CCINP Physique 2022',h:'8h'}]},
+  {n:4,t:'Semaine 4 — Révision finale et concours blancs',f:'Simulation complète, consolidation lacunes',acc:'wk-accent-4',
+   it:[{s:'Concours',d:'Blanc CCINP complet (conditions réelles)',h:'12h'},
        {s:'Concours',d:'Blanc ENSAM / INSA complet',h:'10h'},
-       {s:'Révision',d:'Fiches de synthèse — formules-clés par matière',h:'6h'},
-       {s:'Lacunes', d:'Chapitres faibles identifiés (géométrie, probas, fluides)',h:'4h'},
-       {s:'Révision',d:'Corrections ciblées sur les erreurs des concours blancs',h:'8h'},
-       {s:'Logistique',d:'Relecture fiches + préparation matérielle concours',h:'2h'}]},
+       {s:'Révision',d:'Fiches synthèse — formules-clés par matière',h:'6h'},
+       {s:'Lacunes',d:'Chapitres faibles (géométrie, probas, fluides)',h:'4h'},
+       {s:'Révision',d:'Corrections ciblées erreurs concours blancs',h:'8h'},
+       {s:'Logistique',d:'Relecture fiches + préparation matérielle',h:'2h'}]},
 ];
 
-// ─────────────── STATE (persisté via localStorage) ───────────────
-const LS_KEY = 'pt_concours_progress';
-function loadCk() {
-  try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch(e) { return {}; }
+// ═══════════════════ MASTERY LEVELS ═══════════════════
+const LEVELS=[
+  {v:0,   label:'0%',   lname:'Non vu'},
+  {v:25,  label:'25%',  lname:'Vu'},
+  {v:50,  label:'50%',  lname:'Compris'},
+  {v:75,  label:'75%',  lname:'Maîtrisé'},
+  {v:100, label:'100%', lname:'Expert'},
+];
+function mColor(v){
+  if(v===0)  return '#5a5d7a';
+  if(v<=25)  return '#5090e8';
+  if(v<=50)  return '#e89028';
+  if(v<=75)  return '#52c884';
+  return '#e8a828';
 }
-function saveCk() {
-  try { localStorage.setItem(LS_KEY, JSON.stringify(ck)); } catch(e) {}
-}
-const ck = loadCk();
-let sf = 'all', pf = 'all', at = 'dash';
-let chartBuilt = false;
+function mName(v){return LEVELS.find(l=>l.v===v)?.lname||'Non vu';}
 
-// ─────────────── HELPERS ───────────────
-const $  = id => document.getElementById(id);
-const sb = id => SB.find(s => s.id === id);
-const pLabel = p => p===3 ? 'Très fréquent' : p===2 ? 'Fréquent' : 'Rare';
-const pBadge = p => p===3 ? 'b-red' : p===2 ? 'b-orange' : 'b-green';
-const pStars = p => p===3 ? '★★★' : p===2 ? '★★' : '★';
-const tot = CH.length;
-const nck = () => Object.values(ck).filter(Boolean).length;
-const gp  = () => Math.round(nck() / tot * 100);
-function spct(sid) {
-  const c = CH.filter(x => x.s === sid);
-  const d = c.filter(x => ck[x.id]).length;
-  return { d, t: c.length, p: Math.round(d / c.length * 100) };
+// ═══════════════════ PERSISTENCE ═══════════════════
+const LS_KEY='pt_concours_mastery_v2';
+function loadMastery(){try{return JSON.parse(localStorage.getItem(LS_KEY))||{};}catch(e){return {};}}
+function saveMastery(){try{localStorage.setItem(LS_KEY,JSON.stringify(mk));}catch(e){}}
+const mk=loadMastery();
+function getM(id){return mk[id]??0;}
+
+// ═══════════════════ STATE ═══════════════════
+let sf='all',pf='all',at='dash',chartBuilt=false;
+const $=id=>document.getElementById(id);
+const sb=id=>SB.find(s=>s.id===id);
+const pStars=p=>p===3?'★★★':p===2?'★★':'★';
+const pBadge=p=>p===3?'b-red':p===2?'b-orange':'b-green';
+const tot=CH.length;
+function gp(){return Math.round(CH.reduce((s,c)=>s+getM(c.id),0)/tot);}
+function spct(sid){
+  const chs=CH.filter(x=>x.s===sid);
+  return{t:chs.length,p:Math.round(chs.reduce((s,c)=>s+getM(c.id),0)/chs.length)};
 }
 
-// ─────────────── COUNTDOWN ───────────────
-function updateCountdown() {
-  const target = new Date(); target.setDate(target.getDate() + 30);
-  const diff = target - new Date();
-  if (diff <= 0) return;
-  const days  = Math.floor(diff / 86400000);
-  const hours = Math.floor((diff % 86400000) / 3600000);
-  const mins  = Math.floor((diff % 3600000)  / 60000);
-  $('cdt-d').textContent = String(days).padStart(2,'0');
-  $('cdt-h').textContent = String(hours).padStart(2,'0');
-  $('cdt-m').textContent = String(mins).padStart(2,'0');
+// ═══════════════════ COUNTDOWN ═══════════════════
+function tick(){
+  const d=new Date();d.setDate(d.getDate()+30);
+  const r=d-new Date();if(r<=0)return;
+  $('cdt-d').textContent=String(Math.floor(r/86400000)).padStart(2,'0');
+  $('cdt-h').textContent=String(Math.floor((r%86400000)/3600000)).padStart(2,'0');
+  $('cdt-m').textContent=String(Math.floor((r%3600000)/60000)).padStart(2,'0');
 }
-updateCountdown();
-setInterval(updateCountdown, 60000);
+tick();setInterval(tick,60000);
 
-// ─────────────── TAB SWITCH ───────────────
-function sw(id) {
-  at = id;
-  document.querySelectorAll('.tab').forEach(e => e.classList.remove('on'));
-  document.querySelectorAll('.nav-btn').forEach(e => e.classList.remove('on'));
-  $('tab-' + id).classList.add('on');
-  document.querySelectorAll('.nav-btn').forEach(e => {
-    if (e.getAttribute('onclick') === `sw('${id}')`) e.classList.add('on');
+// ═══════════════════ TAB ═══════════════════
+function sw(id){
+  at=id;
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(e=>e.classList.remove('on'));
+  $('tab-'+id).classList.add('on');
+  document.querySelectorAll('.nav-btn').forEach(e=>{
+    if(e.getAttribute('onclick')===`sw('${id}')`)e.classList.add('on');
   });
-  if (id === 'coeff' && !chartBuilt) buildChart();
+  if(id==='coeff'&&!chartBuilt)buildChart();
 }
 
-// ─────────────── DASHBOARD ───────────────
-function renderDash() {
-  const p = gp();
-  $('metrics').innerHTML = `
-    <div class="mc"><div class="mc-label">Jours restants</div><div class="mc-value danger">30</div></div>
-    <div class="mc"><div class="mc-label">Avancement global</div><div class="mc-value accent">${p}%</div></div>
-    <div class="mc"><div class="mc-label">Chapitres révisés</div><div class="mc-value">${nck()} <span style="font-size:1rem;color:var(--text3)">/ ${tot}</span></div></div>
-    <div class="mc"><div class="mc-label">Concours ciblés</div><div class="mc-value">3</div></div>
-  `;
+// ═══════════════════ MASTERY CONTROL ═══════════════════
+function setMastery(id,val){
+  mk[id]=val;saveMastery();
+  // Patch DOM without full re-render
+  const bar=$('mb-'+id),lbl=$('ml-'+id);
+  if(bar){bar.style.width=val+'%';bar.style.background=mColor(val);}
+  if(lbl){lbl.textContent=mName(val)+(val>0?' · '+val+'%':'');lbl.style.color=val>0?mColor(val):'var(--text3)';}
+  LEVELS.forEach(l=>{
+    const b=$('ms-'+id+'-'+l.v);
+    if(!b)return;
+    b.className='ms-btn';
+    if(val===l.v)b.className='ms-btn lv-'+l.v;
+  });
+  renderDash();
+}
 
-  // SVG ring for global + subject bars
-  const r = 44, c = 50, circ = 2 * Math.PI * r;
-  const dash = circ - (p / 100) * circ;
-  const bars = SB.map(s => {
-    const { d, t, p: sp } = spct(s.id);
-    return `<div class="pb-row">
+function msControl(id){
+  const v=getM(id);
+  const btns=LEVELS.map(l=>`<button id="ms-${id}-${l.v}" class="ms-btn${v===l.v?' lv-'+l.v:''}" title="${l.lname}" onclick="setMastery('${id}',${l.v})">${l.label}</button>`).join('');
+  return`<div class="ms-wrap">
+    <div class="ms-label" id="ml-${id}" style="color:${v>0?mColor(v):'var(--text3)'}">${mName(v)}${v>0?' · '+v+'%':''}</div>
+    <div class="ms-seg">${btns}</div>
+  </div>`;
+}
+function miniBar(id){
+  const v=getM(id);
+  return`<div class="m-bar-wrap"><div class="m-bar-fill" id="mb-${id}" style="width:${v}%;background:${mColor(v)}"></div></div>`;
+}
+
+// ═══════════════════ DASHBOARD ═══════════════════
+function renderDash(){
+  const p=gp();
+  const mastered=CH.filter(c=>getM(c.id)>=75).length;
+  const inprog=CH.filter(c=>getM(c.id)>0&&getM(c.id)<75).length;
+
+  $('metrics').innerHTML=`
+    <div class="mc"><div class="mc-label">Jours restants</div><div class="mc-value danger">30</div></div>
+    <div class="mc"><div class="mc-label">Maîtrise globale</div><div class="mc-value accent">${p}%</div></div>
+    <div class="mc"><div class="mc-label">Chapitres ≥ 75%</div><div class="mc-value">${mastered}<span style="font-size:1rem;color:var(--text3)">/${tot}</span></div></div>
+    <div class="mc"><div class="mc-label">En cours</div><div class="mc-value" style="color:var(--orange)">${inprog}</div></div>`;
+
+  const r=44,c=50,circ=2*Math.PI*r,dash=circ-(p/100)*circ;
+  const bars=SB.map(s=>{
+    const{t,p:sp}=spct(s.id);
+    return`<div class="pb-row">
       <div class="pb-meta">
         <span class="pb-label"><span class="pb-dot" style="background:${s.c}"></span>${s.n}</span>
-        <span class="pb-count">${d}/${t} — ${sp}%</span>
+        <span class="pb-count" style="color:${mColor(sp)}">${sp}%</span>
       </div>
       <div class="pb-track"><div class="pb-fill" style="width:${sp}%;background:${s.c}"></div></div>
     </div>`;
   }).join('');
 
-  $('subj-progress').innerHTML = `
+  $('subj-progress').innerHTML=`
     <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:1.25rem">
       <svg width="100" height="100" viewBox="0 0 100 100">
         <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--border)" stroke-width="6"/>
@@ -431,228 +452,166 @@ function renderDash() {
           font-family="'JetBrains Mono',monospace" font-size="16" fill="var(--gold)" font-weight="500">${p}%</text>
       </svg>
       <div>
-        <div class="stitle" style="margin-bottom:4px">Progression <span>par matière</span></div>
-        <p style="font-size:12px;color:var(--text2)">${nck()} chapitres révisés sur ${tot}</p>
+        <div class="stitle" style="margin-bottom:4px">Maîtrise <span>par matière</span></div>
+        <p style="font-size:12px;color:var(--text2)">Moyenne sur ${tot} chapitres</p>
       </div>
-    </div>
-    ${bars}
-  `;
+    </div>${bars}`;
 
-  // Top priorities
-  const tops = CH.filter(c => c.p === 3).slice(0, 7);
-  const rows = tops.map(c => {
-    const s = sb(c.s);
-    return `<div class="ch-item">
-      <input class="ch-cb" type="checkbox" ${ck[c.id]?'checked':''} onchange="tck('${c.id}')">
-      <span class="ch-name${ck[c.id]?' done':''}">${c.n}</span>
-      <span class="badge b-ghost" style="font-size:10px">${s.n.split(' ')[0]}</span>
+  const tops=CH.filter(c=>c.p===3).slice(0,7);
+  const rows=tops.map(c=>{
+    const s=sb(c.s);const v=getM(c.id);
+    return`<div class="tp-row">
+      <span class="tp-name" title="${c.n}">${c.n}</span>
+      ${miniBar(c.id)}
+      <span style="font-family:var(--mono);font-size:10px;color:${mColor(v)};min-width:32px;text-align:right">${v}%</span>
+      <span class="badge b-ghost" style="font-size:9px;flex-shrink:0">${s.n.split(' ')[0]}</span>
     </div>`;
   }).join('');
 
-  $('top-priorities').innerHTML = `
-    <div class="card" style="height:100%">
-      <div class="gold-line"></div>
-      <div class="stitle" style="margin-bottom:4px">Top <span>priorités absolues</span></div>
-      <p style="font-size:12px;color:var(--text2);margin-bottom:1rem">Chapitres très fréquents — maîtrisez-les en premier</p>
-      ${rows}
-    </div>`;
+  $('top-priorities').innerHTML=`<div class="card" style="height:100%">
+    <div class="gold-line"></div>
+    <div class="stitle" style="margin-bottom:4px">Top <span>priorités</span></div>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:.75rem">Barre = niveau de maîtrise actuel</p>
+    ${rows}</div>`;
 }
 
-// ─────────────── CHAPTERS ───────────────
-function renderChap() {
-  const vis = CH.filter(c =>
-    (sf === 'all' || c.s === sf) && (pf === 'all' || c.p === +pf)
-  );
-
-  $('subj-filters').innerHTML =
-    `<button class="f-btn${sf==='all'?' on':''}" onclick="setSF('all')">Toutes matières</button>` +
-    SB.map(s => `<button class="f-btn${sf===s.id?' on':''}" onclick="setSF('${s.id}')">${s.n.split(' ')[0]}</button>`).join('');
-
-  $('prio-filters').innerHTML =
+// ═══════════════════ CHAPTERS ═══════════════════
+function renderChap(){
+  const vis=CH.filter(c=>(sf==='all'||c.s===sf)&&(pf==='all'||c.p===+pf));
+  $('subj-filters').innerHTML=
+    `<button class="f-btn${sf==='all'?' on':''}" onclick="setSF('all')">Toutes matières</button>`+
+    SB.map(s=>`<button class="f-btn${sf===s.id?' on':''}" onclick="setSF('${s.id}')">${s.n.split(' ')[0]}</button>`).join('');
+  $('prio-filters').innerHTML=
     `<button class="f-btn${pf==='all'?' on':''}" onclick="setPF('all')">Toutes priorités</button>
      <button class="f-btn${pf==='3'?' on':''}" onclick="setPF('3')"><span style="color:var(--red)">★★★</span> Très fréquent</button>
      <button class="f-btn${pf==='2'?' on':''}" onclick="setPF('2')"><span style="color:var(--orange)">★★</span> Fréquent</button>
      <button class="f-btn${pf==='1'?' on':''}" onclick="setPF('1')">★ Rare</button>`;
-
-  const done = vis.filter(c => ck[c.id]).length;
-  $('chap-count').textContent = `${vis.length} chapitre(s) — ${done} révisé(s)`;
-
-  let html = '';
-  if (sf === 'all') {
-    SB.forEach(s => {
-      const chs = vis.filter(c => c.s === s.id);
-      if (!chs.length) return;
-      const { d, t, p } = spct(s.id);
-      html += `<div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
-          <div style="display:flex;align-items:center;gap:8px">
-            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${s.c}"></span>
-            <span style="font-family:var(--serif);font-size:1rem">${s.n}</span>
-            <span style="font-size:11px;color:var(--text3)">CCINP ${s.coef.CCINP} · ENSAM ${s.coef.ENSAM} · INSA ${s.coef.INSA}</span>
-          </div>
-          <span style="font-family:var(--mono);font-size:11px;color:${s.c}">${d}/${t} — ${p}%</span>
+  const avg=vis.length?Math.round(vis.reduce((s,c)=>s+getM(c.id),0)/vis.length):0;
+  $('chap-count').innerHTML=`${vis.length} chapitre(s) &nbsp;·&nbsp; Maîtrise moyenne : <span style="color:${mColor(avg)};font-family:var(--mono)">${avg}%</span>`;
+  let html='';
+  if(sf==='all'){
+    SB.forEach(s=>{
+      const chs=vis.filter(c=>c.s===s.id);if(!chs.length)return;
+      const{p}=spct(s.id);
+      html+=`<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${s.c}"></span>
+          <span style="font-family:var(--serif);font-size:1rem">${s.n}</span>
+          <span style="font-size:11px;color:var(--text3)">CCINP ${s.coef.CCINP} · ENSAM ${s.coef.ENSAM}</span>
         </div>
-        ${chs.map(chRow).join('')}
-      </div>`;
+        <span style="font-family:var(--mono);font-size:12px;color:${mColor(p)}">${p}% moy.</span>
+      </div>${chs.map(chRow).join('')}</div>`;
     });
   } else {
-    html = `<div class="card">${vis.map(chRow).join('')}</div>`;
+    html=`<div class="card">${vis.map(chRow).join('')}</div>`;
   }
-  $('chap-list').innerHTML = html || '<p style="color:var(--text3);font-size:13px">Aucun chapitre pour ce filtre.</p>';
+  $('chap-list').innerHTML=html||'<p style="color:var(--text3);font-size:13px">Aucun chapitre pour ce filtre.</p>';
 }
 
-function chRow(c) {
-  const s = sb(c.s);
-  return `<div class="ch-item">
-    <input class="ch-cb" type="checkbox" ${ck[c.id]?'checked':''} onchange="tck('${c.id}')">
-    <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${s.c};flex-shrink:0"></span>
-    <span class="ch-name${ck[c.id]?' done':''}">${c.n}</span>
-    <span class="ch-week">S${c.w}</span>
-    <span class="badge ${pBadge(c.p)}">${pStars(c.p)} ${pLabel(c.p)}</span>
+function chRow(c){
+  const s=sb(c.s);
+  return`<div class="mastery-row">
+    <div class="ch-name-wrap">
+      <span class="ch-name" title="${c.n}">${c.n}</span>
+      <div class="ch-meta">
+        <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${s.c}"></span>
+        <span style="font-size:11px;color:var(--text3)">${s.n.split(' ')[0]} · S${c.w}</span>
+        <span class="badge ${pBadge(c.p)}" style="font-size:9px">${pStars(c.p)}</span>
+      </div>
+    </div>
+    ${msControl(c.id)}
   </div>`;
 }
 
-// ─────────────── PLANNING ───────────────
-function renderPlan() {
-  $('plan-content').innerHTML = WK.map(w => {
-    const total = w.it.reduce((s, i) => s + parseInt(i.h), 0);
-    const tasks = w.it.map(i => `
-      <div class="t-row">
-        <span class="t-subj">${i.s}</span>
-        <span class="t-name">${i.d}</span>
-        <span class="t-h">${i.h}</span>
-      </div>`).join('');
-    return `<div class="wk-card ${w.acc}">
+// ═══════════════════ PLANNING ═══════════════════
+function renderPlan(){
+  $('plan-content').innerHTML=WK.map(w=>{
+    const total=w.it.reduce((s,i)=>s+parseInt(i.h),0);
+    return`<div class="wk-card ${w.acc}">
       <div class="wk-header">
-        <div>
-          <div class="wk-title">${w.t}</div>
-          <div class="wk-sub">${w.f}</div>
-        </div>
-        <span class="badge b-ghost wk-total">${total}h prévues</span>
+        <div><div class="wk-title">${w.t}</div><div class="wk-sub">${w.f}</div></div>
+        <span class="badge b-ghost">${total}h prévues</span>
       </div>
-      ${tasks}
+      ${w.it.map(i=>`<div class="t-row"><span class="t-subj">${i.s}</span><span class="t-name">${i.d}</span><span class="t-h">${i.h}</span></div>`).join('')}
     </div>`;
   }).join('');
 }
 
-// ─────────────── ANALYSIS ───────────────
-function renderAna() {
-  const srows = SB.map(s => {
-    const chs = CH.filter(x => x.s === s.id);
-    const hcc = chs.filter(x => x.cc === 3).length;
-    const hen = chs.filter(x => x.en === 3).length;
-    const hin = chs.filter(x => x.in === 3).length;
-    const tops = chs.filter(x => x.p === 3).map(x => x.n.split('(')[0].trim()).slice(0,2).join(', ');
-    return `<tr>
-      <td><div style="display:flex;align-items:center;gap:7px">
-        <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${s.c}"></span>
-        <strong>${s.n}</strong></div></td>
-      <td>${freqBar(hcc, chs.length, '#5090e8')}</td>
-      <td>${freqBar(hen, chs.length, '#52c884')}</td>
-      <td>${freqBar(hin, chs.length, '#e07848')}</td>
+// ═══════════════════ ANALYSIS ═══════════════════
+function renderAna(){
+  const srows=SB.map(s=>{
+    const chs=CH.filter(x=>x.s===s.id);
+    const hcc=chs.filter(x=>x.cc===3).length,hen=chs.filter(x=>x.en===3).length,hin=chs.filter(x=>x.in===3).length;
+    const tops=chs.filter(x=>x.p===3).map(x=>x.n.split('(')[0].trim()).slice(0,2).join(', ');
+    return`<tr>
+      <td><div style="display:flex;align-items:center;gap:7px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${s.c}"></span><strong>${s.n}</strong></div></td>
+      <td>${fbar(hcc,chs.length,'#5090e8')}</td><td>${fbar(hen,chs.length,'#52c884')}</td><td>${fbar(hin,chs.length,'#e07848')}</td>
       <td style="font-size:11px;color:var(--text2);max-width:180px">${tops}</td>
     </tr>`;
   }).join('');
+  $('ana-table1').innerHTML=`<thead><tr><th>Matière</th><th>CCINP</th><th>ENSAM</th><th>INSA</th><th>Exemples top</th></tr></thead><tbody>${srows}</tbody>`;
 
-  $('ana-table1').innerHTML = `
-    <thead><tr>
-      <th>Matière</th><th>CCINP</th><th>ENSAM</th><th>INSA</th><th>Exemples top</th>
-    </tr></thead><tbody>${srows}</tbody>`;
-
-  const crows = CH.filter(c => c.p >= 1).sort((a,b) => b.p - a.p).map(c => {
-    const s = sb(c.s);
-    const st = v => `<span class="badge ${v===3?'b-red':v===2?'b-orange':'b-green'}">${pStars(v)}</span>`;
-    return `<tr>
+  const crows=[...CH].sort((a,b)=>b.p-a.p).map(c=>{
+    const s=sb(c.s);const v=getM(c.id);
+    const st=x=>`<span class="badge ${x===3?'b-red':x===2?'b-orange':'b-green'}">${pStars(x)}</span>`;
+    return`<tr>
       <td style="font-size:12px">${c.n}</td>
       <td><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${s.c};margin-right:5px"></span>${s.n.split(' ')[0]}</td>
       <td>${st(c.cc)}</td><td>${st(c.en)}</td><td>${st(c.in)}</td>
+      <td><div style="display:flex;align-items:center;gap:5px"><div class="m-bar-wrap" style="width:50px"><div class="m-bar-fill" style="width:${v}%;background:${mColor(v)}"></div></div><span style="font-family:var(--mono);font-size:10px;color:${mColor(v)}">${v}%</span></div></td>
     </tr>`;
   }).join('');
-
-  $('ana-table2').innerHTML = `
-    <thead><tr>
-      <th>Chapitre</th><th>Matière</th><th>CCINP</th><th>ENSAM</th><th>INSA</th>
-    </tr></thead><tbody>${crows}</tbody>`;
+  $('ana-table2').innerHTML=`<thead><tr><th>Chapitre</th><th>Matière</th><th>CCINP</th><th>ENSAM</th><th>INSA</th><th>Maîtrise</th></tr></thead><tbody>${crows}</tbody>`;
 }
 
-function freqBar(h, t, col) {
-  const p = Math.round(h / t * 100);
-  return `<div style="display:flex;align-items:center;gap:6px">
-    <div class="pb-track" style="width:55px"><div class="pb-fill" style="width:${p}%;background:${col}"></div></div>
-    <span style="font-family:var(--mono);font-size:11px;color:var(--text2)">${h}/${t}</span>
-  </div>`;
+function fbar(h,t,col){
+  const p=Math.round(h/t*100);
+  return`<div style="display:flex;align-items:center;gap:6px"><div class="pb-track" style="width:55px"><div class="pb-fill" style="width:${p}%;background:${col}"></div></div><span style="font-family:var(--mono);font-size:11px;color:var(--text2)">${h}/${t}</span></div>`;
 }
 
-// ─────────────── COEFFICIENTS ───────────────
-function renderCoeff() {
-  const trows = SB.map(s => {
-    const pct = Math.round(s.coef.CCINP / 60 * 100);
-    return `<tr>
-      <td><div style="display:flex;align-items:center;gap:7px">
-        <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${s.c}"></span>${s.n}</div></td>
+// ═══════════════════ COEFFICIENTS ═══════════════════
+function renderCoeff(){
+  const trows=SB.map(s=>{
+    const pct=Math.round(s.coef.CCINP/60*100);
+    return`<tr>
+      <td><div style="display:flex;align-items:center;gap:7px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${s.c}"></span>${s.n}</div></td>
       <td style="font-family:var(--mono);font-weight:500;color:${s.c}">${s.coef.CCINP}</td>
-      <td style="font-family:var(--mono)">${s.coef.ENSAM}</td>
-      <td style="font-family:var(--mono)">${s.coef.INSA}</td>
-      <td>
-        <div style="display:flex;align-items:center;gap:6px">
-          <div class="pb-track" style="width:90px"><div class="pb-fill" style="width:${pct}%;background:${s.c}"></div></div>
-          <span style="font-family:var(--mono);font-size:11px;color:var(--text2)">${pct}%</span>
-        </div>
-      </td>
+      <td style="font-family:var(--mono)">${s.coef.ENSAM}</td><td style="font-family:var(--mono)">${s.coef.INSA}</td>
+      <td><div style="display:flex;align-items:center;gap:6px"><div class="pb-track" style="width:90px"><div class="pb-fill" style="width:${pct}%;background:${s.c}"></div></div><span style="font-family:var(--mono);font-size:11px;color:var(--text2)">${pct}%</span></div></td>
     </tr>`;
   }).join('');
-
-  $('coeff-table').innerHTML = `
-    <thead><tr>
-      <th>Matière</th><th>CCINP</th><th>ENSAM</th><th>INSA</th><th>Poids CCINP (/60)</th>
-    </tr></thead><tbody>${trows}</tbody>`;
+  $('coeff-table').innerHTML=`<thead><tr><th>Matière</th><th>CCINP</th><th>ENSAM</th><th>INSA</th><th>Poids CCINP</th></tr></thead><tbody>${trows}</tbody>`;
 }
 
-function buildChart() {
-  chartBuilt = true;
-  new Chart(document.getElementById('coeff-chart'), {
-    type: 'bar',
-    data: {
-      labels: ['Maths', 'Physique', 'SI', 'Info', 'Français', 'LV'],
-      datasets: [
-        { label: 'CCINP',  data: SB.map(s => s.coef.CCINP),  backgroundColor: '#5090e8', borderRadius: 4 },
-        { label: 'ENSAM',  data: SB.map(s => s.coef.ENSAM),  backgroundColor: '#52c884', borderRadius: 4 },
-        { label: 'INSA',   data: SB.map(s => s.coef.INSA),   backgroundColor: '#e07848', borderRadius: 4 },
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { grid: { color: '#252840' }, ticks: { color: '#8a879c', font: { family: "'DM Sans'" } } },
-        y: { beginAtZero: true, grid: { color: '#252840' }, ticks: { color: '#8a879c', stepSize: 2, font: { family: "'JetBrains Mono'" } } }
-      }
-    }
+function buildChart(){
+  chartBuilt=true;
+  new Chart($('coeff-chart'),{type:'bar',
+    data:{labels:['Maths','Physique','SI','Info','Français','LV'],
+      datasets:[
+        {label:'CCINP',data:SB.map(s=>s.coef.CCINP),backgroundColor:'#5090e8',borderRadius:4},
+        {label:'ENSAM',data:SB.map(s=>s.coef.ENSAM),backgroundColor:'#52c884',borderRadius:4},
+        {label:'INSA', data:SB.map(s=>s.coef.INSA), backgroundColor:'#e07848',borderRadius:4},
+      ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{grid:{color:'#252840'},ticks:{color:'#8a879c',font:{family:"'DM Sans'"}}},
+        y:{beginAtZero:true,grid:{color:'#252840'},ticks:{color:'#8a879c',stepSize:2,font:{family:"'JetBrains Mono'"}}}
+      }}
   });
 }
 
-// ─────────────── INTERACTIONS ───────────────
-function tck(id) {
-  ck[id] = !ck[id];
-  saveCk();
-  renderDash();
-  if (at === 'chap') renderChap();
+// ═══════════════════ MISC ═══════════════════
+function resetAll(){
+  if(!confirm('Remettre toute la progression à zéro ?'))return;
+  Object.keys(mk).forEach(k=>delete mk[k]);
+  saveMastery();renderDash();renderChap();
 }
-function setSF(v) { sf = v; renderChap(); }
-function setPF(v) { pf = v; renderChap(); }
-function resetAll() {
-  if (!confirm('Remettre toute la progression à zéro ?')) return;
-  Object.keys(ck).forEach(k => delete ck[k]);
-  saveCk();
-  renderDash(); renderChap();
-}
+function setSF(v){sf=v;renderChap();}
+function setPF(v){pf=v;renderChap();}
 
-// ─────────────── INIT ───────────────
-renderDash();
-renderChap();
-renderPlan();
-renderAna();
-renderCoeff();
+// ═══════════════════ INIT ═══════════════════
+renderDash();renderChap();renderPlan();renderAna();renderCoeff();
 </script>
 </body>
 </html>
